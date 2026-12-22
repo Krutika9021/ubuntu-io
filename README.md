@@ -2,8 +2,8 @@
 
 An interactive Ubuntu-inspired desktop portfolio with a one-click **Simple View** for quick recruiter scanning, built with React, TypeScript, Vite, and Tailwind CSS.
 
-**Live Site:** https://ubuntu-zrxt.vercel.app/  
-**Simple View:** https://ubuntu-zrxt.vercel.app/?view=simple
+**Live Site:** https://portfolio-sandy-phi-89.vercel.app/  
+**Simple View:** https://portfolio-sandy-phi-89.vercel.app/?view=simple
 
 ## Features
 
@@ -30,7 +30,7 @@ npm run preview
 
 ## Links
 
-- **Portfolio:** https://ubuntu-zrxt.vercel.app/
+- **Portfolio:** https://portfolio-sandy-phi-89.vercel.app/
 - **GitHub:** https://github.com/Krutika9021
 - **LinkedIn:** https://www.linkedin.com/in/krutika-salve
 - **Email:** krutikasalve24@gmail.com

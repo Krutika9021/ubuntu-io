@@ -231,7 +231,7 @@ export const ATS_EDITED_RESUME: ResumeData = {
   linkedinDisplay: 'linkedin.com/in/krutika-salve',
   linkedinUrl: 'https://www.linkedin.com/in/krutika-salve',
   portfolioDisplay: 'Portfolio',
-  portfolioUrl: 'https://ubuntu-zrxt.vercel.app/',
+  portfolioUrl: 'https://portfolio-sandy-phi-89.vercel.app/',
   location: 'Pune, India',
   summary:
     'Software Engineer (B.E. IT, CGPA 9.21) with hands-on experience across the SDLC in designing, coding, debugging, automated testing, and version control for backend and event-driven integration software. Built Java and Python microservices connecting REST APIs, relational databases, and ETL data pipelines with JUnit, Mockito, and Testcontainers, Docker, and CI/CD. Strong grounding in Data Structures & Algorithms (500+ problems solved), Object-Oriented Programming (OOP), C/C++, and Linux.',

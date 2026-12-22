@@ -42,7 +42,7 @@ import { ResumeStudioApp } from './components/apps/ResumeStudioApp';
 import { SimplePortfolioView } from './components/SimplePortfolioView';
 import { ResumeSheet } from './components/ResumeSheet';
 
-const RESUME_STORAGE_KEY = 'krutika-resume-studio-v13';
+const RESUME_STORAGE_KEY = 'krutika-resume-studio-v14';
 const OS_STORAGE_KEY = 'krutika-ubuntu-os-v3';
 
 interface SavedResumeState {
