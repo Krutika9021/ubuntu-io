@@ -1,11 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { MouseEvent as ReactMouseEvent } from 'react';
-import {
-  ATS_EDITED_RESUME,
-  ResumeData,
-  ResumeExtras,
-  applyVerificationToggles,
-} from './data/resumeData';
+import { ATS_EDITED_RESUME } from './data/resumeData';
 import { downloadResumePdf } from './utils/pdfGenerator';
 import {
   AppId,
@@ -42,14 +37,7 @@ import { ResumeStudioApp } from './components/apps/ResumeStudioApp';
 import { SimplePortfolioView } from './components/SimplePortfolioView';
 import { ResumeSheet } from './components/ResumeSheet';
 
-const RESUME_STORAGE_KEY = 'krutika-resume-studio-v14';
 const OS_STORAGE_KEY = 'krutika-ubuntu-os-v3';
-
-interface SavedResumeState {
-  baseResume: ResumeData;
-  toggles: Record<string, boolean>;
-  extras: ResumeExtras;
-}
 
 interface SavedOsState {
   wallpaperId: string;
@@ -57,27 +45,6 @@ interface SavedOsState {
   trashItems: TrashItem[];
   customFolders: CustomFolder[];
   todos: TodoItem[];
-}
-
-const DEFAULT_EXTRAS: ResumeExtras = {
-  mindlabzContext: '',
-  dyslexiaMetric: '',
-  dyslexiaUrl: '',
-  ragStack: '',
-  portfolioUrl: '',
-  certUrls: {},
-};
-
-function loadResumeState(): SavedResumeState | null {
-  try {
-    const raw = localStorage.getItem(RESUME_STORAGE_KEY);
-    if (!raw) return null;
-    const parsed = JSON.parse(raw) as SavedResumeState;
-    if (!parsed?.baseResume?.name) return null;
-    return parsed;
-  } catch {
-    return null;
-  }
 }
 
 function loadOsState(): Partial<SavedOsState> {
@@ -113,19 +80,8 @@ function createWindowState(id: AppId, zIndex: number): WindowState {
 }
 
 export default function App() {
-  const initialResume = useMemo(() => loadResumeState(), []);
   const initialOs = useMemo(() => loadOsState(), []);
-
-  // Resume state (loaded cleanly from saved edits or verified default)
-  const [baseResume] = useState<ResumeData>(
-    () => initialResume?.baseResume ?? ATS_EDITED_RESUME
-  );
-  const [toggles] = useState<Record<string, boolean>>(
-    () => initialResume?.toggles ?? {}
-  );
-  const [extras] = useState<ResumeExtras>(
-    () => initialResume?.extras ?? DEFAULT_EXTRAS
-  );
+  const effectiveResume = ATS_EDITED_RESUME;
 
   // Ubuntu OS state
   const [wallpaperId, setWallpaperId] = useState(
@@ -165,15 +121,6 @@ export default function App() {
 
   useEffect(() => {
     try {
-      const payload: SavedResumeState = { baseResume, toggles, extras };
-      localStorage.setItem(RESUME_STORAGE_KEY, JSON.stringify(payload));
-    } catch {
-      // ignore storage errors
-    }
-  }, [baseResume, toggles, extras]);
-
-  useEffect(() => {
-    try {
       const payload: SavedOsState = {
         wallpaperId,
         brightness,
@@ -186,11 +133,6 @@ export default function App() {
       // ignore storage errors
     }
   }, [wallpaperId, brightness, trashItems, customFolders, todos]);
-
-  const effectiveResume = useMemo(
-    () => applyVerificationToggles(baseResume, toggles, extras),
-    [baseResume, toggles, extras]
-  );
 
   const activeWallpaper =
     WALLPAPERS.find((w) => w.id === wallpaperId) ?? WALLPAPERS[0];
