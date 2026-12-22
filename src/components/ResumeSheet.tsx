@@ -9,7 +9,7 @@ export function ResumeSheet({ data, isOriginal = false }: ResumeSheetProps) {
   return (
     <article
       id="resume-sheet"
-      aria-label={isOriginal ? 'Original Resume Preview' : 'ATS-Optimized Resume Preview'}
+      aria-label={isOriginal ? 'Original Resume Preview' : 'Krutika Salve Resume'}
       className="resume-paper rounded-sm shadow-[0_1px_3px_rgba(0,0,0,0.08),0_8px_28px_rgba(0,0,0,0.05)] border border-zinc-200/80 mx-auto"
     >
       {/* Header */}

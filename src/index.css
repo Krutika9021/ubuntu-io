@@ -74,13 +74,15 @@
 }
 
 @page {
-  size: letter;
-  margin: 0.34in 0.44in;
+  size: letter portrait;
+  margin: 0;
 }
 
 @media print {
   html,
   body {
+    width: 8.5in !important;
+    height: auto !important;
     background: #ffffff !important;
     margin: 0 !important;
     padding: 0 !important;
@@ -94,22 +96,76 @@
 
   .print-only-root {
     display: block !important;
+    width: 8.5in !important;
     padding: 0 !important;
-    margin: 0 !important;
+    margin: 0 auto !important;
     max-width: none !important;
     background: #ffffff !important;
   }
 
   .resume-paper {
-    width: 100% !important;
-    max-width: none !important;
+    width: 8.5in !important;
+    max-width: 8.5in !important;
     min-height: 0 !important;
-    padding: 0 !important;
+    padding: 0.28in 0.38in !important;
     margin: 0 !important;
     border: none !important;
     box-shadow: none !important;
     border-radius: 0 !important;
-    line-height: 1.24 !important;
+    line-height: 1.2 !important;
+    box-sizing: border-box !important;
+  }
+
+  .resume-paper h1 {
+    font-size: 15.5pt !important;
+    line-height: 1.12 !important;
+  }
+
+  .resume-paper header {
+    padding-bottom: 1pt !important;
+  }
+
+  .resume-paper header p {
+    font-size: 7.45pt !important;
+    margin-top: 2pt !important;
+    line-height: 1.25 !important;
+  }
+
+  .resume-section-heading {
+    font-size: 8.8pt !important;
+    margin-top: 5.5pt !important;
+    margin-bottom: 2.2pt !important;
+    padding-bottom: 1pt !important;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .resume-paper p,
+  .resume-paper li,
+  .resume-paper .resume-entry > div {
+    font-size: 7.3pt !important;
+    line-height: 1.19 !important;
+  }
+
+  .resume-paper .resume-entry > div span {
+    font-size: 7.1pt !important;
+  }
+
+  .resume-paper ul {
+    margin-top: 1pt !important;
+    padding-left: 11.5pt !important;
+  }
+
+  .resume-paper ul > li + li {
+    margin-top: 0.75pt !important;
+  }
+
+  .resume-paper section > div {
+    row-gap: 2.8pt !important;
+  }
+
+  .resume-paper section > div > * + * {
+    margin-top: 2.8pt !important;
   }
 
   .resume-paper a {
@@ -120,10 +176,5 @@
   .resume-entry {
     break-inside: avoid;
     page-break-inside: avoid;
-  }
-
-  .resume-section-heading {
-    break-after: avoid;
-    page-break-after: avoid;
   }
 }

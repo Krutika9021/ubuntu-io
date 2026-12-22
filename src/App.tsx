@@ -41,7 +41,7 @@ import { ResumeStudioApp } from './components/apps/ResumeStudioApp';
 import { SimplePortfolioView } from './components/SimplePortfolioView';
 import { ResumeSheet } from './components/ResumeSheet';
 
-const RESUME_STORAGE_KEY = 'krutika-resume-studio-v11';
+const RESUME_STORAGE_KEY = 'krutika-resume-studio-v13';
 const OS_STORAGE_KEY = 'krutika-ubuntu-os-v3';
 
 interface SavedResumeState {
@@ -280,7 +280,17 @@ export default function App() {
   };
 
   const handlePrintResume = () => {
-    setTimeout(() => window.print(), 60);
+    const prevTitle = document.title;
+    document.title = 'Krutika_Salve_Resume';
+    const restore = () => {
+      document.title = prevTitle;
+      window.removeEventListener('afterprint', restore);
+    };
+    window.addEventListener('afterprint', restore);
+    setTimeout(() => {
+      window.print();
+      setTimeout(restore, 1000);
+    }, 60);
   };
 
   const visibleWindows = windows.filter((w) => !w.minimized);

@@ -230,8 +230,8 @@ export const ATS_EDITED_RESUME: ResumeData = {
   githubUrl: 'https://github.com/Krutika9021',
   linkedinDisplay: 'linkedin.com/in/krutika-salve',
   linkedinUrl: 'https://www.linkedin.com/in/krutika-salve',
-  portfolioDisplay: 'krutika9021.github.io/ubuntu-theme-io',
-  portfolioUrl: 'https://krutika9021.github.io/ubuntu-theme-io/',
+  portfolioDisplay: 'Portfolio',
+  portfolioUrl: 'https://ubuntu-zrxt.vercel.app/',
   location: 'Pune, India',
   summary:
     'Software Engineer (B.E. IT, CGPA 9.21) with hands-on experience across the SDLC in designing, coding, debugging, automated testing, and version control for backend and event-driven integration software. Built Java and Python microservices connecting REST APIs, relational databases, and ETL data pipelines with JUnit, Mockito, and Testcontainers, Docker, and CI/CD. Strong grounding in Data Structures & Algorithms (500+ problems solved), Object-Oriented Programming (OOP), C/C++, and Linux.',
