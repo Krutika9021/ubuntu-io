@@ -1,4 +1,9 @@
 import { ATS_EDITED_RESUME, ResumeData } from './resumeData';
+import avatarImg from '../assets/images/krutika_dev_avatar_1797952002125.jpg';
+import duskWallpaper from '../assets/images/ubuntu_dusk_wallpaper_1797951999355.jpg';
+import mountainWallpaper from '../assets/images/ubuntu_mountain_wallpaper_1797951999619.jpg';
+import auroraWallpaper from '../assets/images/ubuntu_aurora_wallpaper_1797952000051.jpg';
+import amberWallpaper from '../assets/images/ubuntu_amber_wallpaper_1797952001583.jpg';
 
 export type AppId =
   | 'about'
@@ -79,33 +84,32 @@ export interface TodoItem {
 
 export const GITHUB_USERNAME = 'Krutika9021';
 
-export const PROFILE_AVATAR_URL =
-  '/src/assets/images/krutika_dev_avatar_1797952002125.jpg';
+export const PROFILE_AVATAR_URL = avatarImg;
 
 export const WALLPAPERS: WallpaperOption[] = [
   {
     id: 'ubuntu-dusk',
     name: 'Aubergine Silk',
     subtitle: 'Default · Jammy-inspired dusk',
-    src: '/src/assets/images/ubuntu_dusk_wallpaper_1797951999355.jpg',
+    src: duskWallpaper,
   },
   {
     id: 'ubuntu-mountain',
     name: 'Indigo Ridge',
     subtitle: 'Quiet midnight peaks',
-    src: '/src/assets/images/ubuntu_mountain_wallpaper_1797951999619.jpg',
+    src: mountainWallpaper,
   },
   {
     id: 'ubuntu-aurora',
     name: 'Emerald Glass',
     subtitle: 'Deep charcoal aurora waves',
-    src: '/src/assets/images/ubuntu_aurora_wallpaper_1797952000051.jpg',
+    src: auroraWallpaper,
   },
   {
     id: 'ubuntu-amber',
     name: 'Copper Dunes',
     subtitle: 'Warm espresso desert',
-    src: '/src/assets/images/ubuntu_amber_wallpaper_1797952001583.jpg',
+    src: amberWallpaper,
   },
 ];
 
