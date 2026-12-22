@@ -2,11 +2,11 @@ import { useState } from 'react';
 import {
   Check,
   Copy,
+  Download,
   ExternalLink,
   Mail,
   MapPin,
   Monitor,
-  Printer,
 } from 'lucide-react';
 import { ResumeData } from '../data/resumeData';
 import {
@@ -82,8 +82,8 @@ export function SimplePortfolioView({
               onClick={onPrintResume}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#c2410c] hover:bg-[#9a3412] text-xs font-semibold text-white transition-colors whitespace-nowrap"
             >
-              <Printer className="w-3.5 h-3.5" />
-              Save PDF
+              <Download className="w-3.5 h-3.5" />
+              Download PDF
             </button>
           </div>
         </div>

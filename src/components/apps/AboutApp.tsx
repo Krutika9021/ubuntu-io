@@ -3,12 +3,12 @@ import {
   Award,
   Briefcase,
   Code2,
+  Download,
   ExternalLink,
   FileText,
   GraduationCap,
   Layers,
   MapPin,
-  Printer,
   UserRound,
 } from 'lucide-react';
 import { ResumeData } from '../../data/resumeData';
@@ -408,8 +408,8 @@ export function AboutApp({ resumeData, onOpenApp, onPrintResume }: AboutAppProps
                 onClick={onPrintResume}
                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-white/10 hover:bg-white/15 text-zinc-100 text-xs font-medium transition-colors"
               >
-                <Printer className="w-4 h-4" />
-                Print / Save 1-Page PDF
+                <Download className="w-4 h-4" />
+                Download 1-Page PDF
               </button>
             </div>
           </div>
