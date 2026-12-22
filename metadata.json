@@ -1,0 +1,6 @@
+{
+  "name": "Resume Studio",
+  "description": "ATS-optimized resume editor, LaTeX exporter, and 1-page PDF formatter for Krutika Salve's Software Engineer resume.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

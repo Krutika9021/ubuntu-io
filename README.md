@@ -1,11 +1,32 @@
-<div align="center">
+# Krutika Salve — Software Engineer Portfolio
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+An interactive Ubuntu-inspired desktop portfolio with a one-click **Simple View** for quick recruiter scanning, built with React, TypeScript, Vite, and Tailwind CSS.
 
-  <h1>Built with AI Studio</h2>
+## Features
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+- **Interactive Desktop Mode** — Draggable, resizable, minimizable, and maximizable windows with a GNOME-style top bar, application dock, searchable launcher, right-click context menu, lock screen, and appearance settings.
+- **Simple View** (`?view=simple`) — Clean single-scroll layout covering Experience, Benchmarks, Projects, Technical Skills, Education, Certifications, and Contact details.
+- **Resume.pdf Viewer** — 1-page printable US Letter resume with direct PDF printing and downloadable `.tex` LaTeX source.
+- **Code Explorer & Live GitHub Sync** — Curated architecture notes for flagship projects plus a live **All GitHub Repos** tab powered by the GitHub REST API with search, language filtering, sorting, and `README.md` preview.
+- **Interactive Terminal** — Safe command shell (`help`, `ls`, `cd`, `cat`, `whoami`, `skills`, `experience`, `projects`, `certs`, `contact`, `mkdir`, `open <app>`).
+- **Desktop Utilities** — Chrome-style bookmark browser, Gedit-style email composer (`mailto:`), scientific calculator, Web Audio ambient focus player, persistent Notes & Tasks, wallpaper/brightness settings, and Trash.
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## Local Development
 
-</div>
+```bash
+npm install
+npm run dev
+```
+
+## Production Build
+
+```bash
+npm run build
+npm run preview
+```
+
+## Links
+
+- **GitHub:** https://github.com/Krutika9021
+- **LinkedIn:** https://www.linkedin.com/in/krutika-salve
+- **Email:** krutikasalve24@gmail.com
