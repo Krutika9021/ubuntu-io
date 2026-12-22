@@ -74,14 +74,14 @@
 }
 
 @page {
-  size: letter portrait;
-  margin: 0;
+  size: auto;
+  margin: 0mm;
 }
 
 @media print {
   html,
   body {
-    width: 8.5in !important;
+    width: 100% !important;
     height: auto !important;
     background: #ffffff !important;
     margin: 0 !important;
@@ -96,23 +96,23 @@
 
   .print-only-root {
     display: block !important;
-    width: 8.5in !important;
+    width: 100% !important;
     padding: 0 !important;
-    margin: 0 auto !important;
+    margin: 0 !important;
     max-width: none !important;
     background: #ffffff !important;
   }
 
   .resume-paper {
-    width: 8.5in !important;
-    max-width: 8.5in !important;
+    width: 100% !important;
+    max-width: 100% !important;
     min-height: 0 !important;
-    padding: 0.28in 0.38in !important;
+    padding: 0.24in 0.34in !important;
     margin: 0 !important;
     border: none !important;
     box-shadow: none !important;
     border-radius: 0 !important;
-    line-height: 1.2 !important;
+    line-height: 1.18 !important;
     box-sizing: border-box !important;
   }
 
