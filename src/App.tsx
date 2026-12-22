@@ -6,6 +6,7 @@ import {
   ResumeExtras,
   applyVerificationToggles,
 } from './data/resumeData';
+import { downloadResumePdf } from './utils/pdfGenerator';
 import {
   AppId,
   CustomFolder,
@@ -280,17 +281,7 @@ export default function App() {
   };
 
   const handlePrintResume = () => {
-    const prevTitle = document.title;
-    document.title = 'Krutika_Salve_Resume';
-    const restore = () => {
-      document.title = prevTitle;
-      window.removeEventListener('afterprint', restore);
-    };
-    window.addEventListener('afterprint', restore);
-    setTimeout(() => {
-      window.print();
-      setTimeout(restore, 1000);
-    }, 60);
+    downloadResumePdf(effectiveResume);
   };
 
   const visibleWindows = windows.filter((w) => !w.minimized);

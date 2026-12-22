@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Check, Copy, Download, Printer } from 'lucide-react';
+import { Check, Copy, Download } from 'lucide-react';
 import { ResumeData } from '../../data/resumeData';
 import { generateLatex } from '../../utils/latexGenerator';
 import { ResumeSheet } from '../ResumeSheet';
@@ -76,8 +76,8 @@ export function ResumeStudioApp({
             onClick={onPrintPdf}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 text-[11px] font-semibold text-white bg-[#E95420] hover:bg-[#ff6630] rounded-md transition-colors whitespace-nowrap"
           >
-            <Printer className="w-3.5 h-3.5" />
-            Save PDF
+            <Download className="w-3.5 h-3.5" />
+            Download PDF
           </button>
         </div>
       </div>
