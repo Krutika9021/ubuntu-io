@@ -418,40 +418,54 @@ GET  /health   -> Service readiness & fallback mode status`,
     repoUrl: 'https://github.com/Krutika9021/Dyslexia',
     techStack: 'Python · FastAPI · scikit-learn · XGBoost · CNN · MediaPipe',
     overview:
-      'A screening backend built with FastAPI that captures and processes eye-movement signals during timed reading assessments via MediaPipe, feeding a multi-model fusion pipeline (scikit-learn, XGBoost, CNN) to categorize risk into Low, Medium, and High tiers.',
+      'A screening backend built with Python & FastAPI that converts live MediaPipe eye-tracking gaze streams into ocular-motor metrics during timed reading assessments, running serialized scikit-learn Gradient Boosting pipelines (with rule-based fallback for zero-accuracy edge cases). Validated on the peer-reviewed ETDD70 clinical dataset (70 subjects, 126 features) at 85.7% accuracy, 0.853 F1-score, and 0.894 ROC AUC.',
     highlights: [
-      'FastAPI backend processing eye-movement tracking streams from timed reading tasks',
-      'Uses MediaPipe to extract reading gaze and movement signals',
-      'Combines scikit-learn, XGBoost, and CNN predictions in a fusion classifier for Low, Medium, and High risk scoring',
+      'Validated on real ETDD70 clinical data (70 subjects: 35 dyslexic / 35 typical, 126 features): 85.7% accuracy, 0.853 F1-score, 0.894 ROC AUC',
+      'Live FastAPI pipeline (POST /save-data, GET /list-results, GET /my-result/{id}) with real-time gaze processing (src/process_gaze.py) and serialized scikit-learn models',
+      'Top diagnostic features: regression count, mean fixation duration (~450–600ms high risk vs ~200–300ms typical), scanpath entropy, saccade amplitude, and reading speed (WPM)',
+      'Tested on 15 student assessments (12 High Risk, 3 Low Risk) using Gradient Boosting with rule-based fallback; synthetic 1,500-session screening model also benchmarked separately',
     ],
     metrics: [
-      { label: 'Risk Tiers', value: '3' },
-      { label: 'Tracking', value: 'MediaPipe' },
-      { label: 'Backend', value: 'FastAPI' },
+      { label: 'ETDD70 AUC', value: '0.894' },
+      { label: 'ETDD70 Acc.', value: '85.7%' },
+      { label: 'Features', value: '126' },
     ],
     files: [
       {
         id: 'readme',
         name: 'README.md',
         language: 'Markdown',
-        summary: 'Screening workflow and fusion model architecture',
+        summary: 'ETDD70 clinical evaluation, diagnostic features, and FastAPI endpoints',
         highlights: [
-          'MediaPipe eye-movement extraction during timed reading assessments',
-          'Fusion pipeline: scikit-learn + XGBoost + CNN -> Low / Medium / High',
+          'ETDD70 clinical validation: 85.7% acc, 0.853 F1, 0.894 ROC AUC (70 subjects, 126 features)',
+          'API: POST /save-data, GET /list-results, GET /my-result/{id}',
         ],
         snippet: `# Dyslexia Detection System
 
 ## Overview
-Screening API built with Python & FastAPI that analyzes eye-movement signals
-collected during timed reading assessments using MediaPipe.
+Screening API built with Python & FastAPI that processes live gaze streams
+during timed reading assessments using MediaPipe and serialized scikit-learn
+Gradient Boosting pipelines (with hard-rule fallback for zero-accuracy cases).
 
-## Risk Classification
-A fusion pipeline combining scikit-learn, XGBoost, and a CNN outputs
-three risk tiers:
-- Low
-- Medium
-- High
+## Model Performance
+- **ETDD70 Clinical Dataset** (70 subjects: 35 dyslexic / 35 typical, 126 features):
+  - Accuracy: 85.7% | F1-Score: 0.853 | ROC AUC: 0.894
+- **Live Screening Model** (1,500 simulated sessions, 15 key metrics — synthetic):
+  - Accuracy: 99.1% | F1-Score: 0.979 | ROC AUC: 0.995
 
+## Top Diagnostic Features
+1. Regressions Count (8–15/paragraph in high-risk assessments)
+2. Fixation Mean Duration (~450–600ms high risk vs ~200–300ms typical)
+3. Scanpath Entropy
+4. Saccade Amplitude
+5. Reading Speed (WPM: 40–70 WPM in assessment tasks)
+
+## API Endpoints
+- POST /save-data        — extracts features, runs ML, saves result
+- GET  /list-results     — admin view of student records (15 tested)
+- GET  /my-result/{id}   — student-facing diagnostic report
+
+Reference: Dostalova et al. (2024), ETDD70 dataset
 Repository: https://github.com/Krutika9021/Dyslexia`,
       },
     ],

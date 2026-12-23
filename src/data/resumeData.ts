@@ -352,8 +352,8 @@ export const ATS_EDITED_RESUME: ResumeData = {
       tech: 'Python, FastAPI, scikit-learn, XGBoost, CNN, MediaPipe',
       date: 'Jan 2026',
       bullets: [
-        'Built a FastAPI backend service that processes eye-movement signals from timed reading assessments using MediaPipe.',
-        'Implemented a fusion classification pipeline (scikit-learn, XGBoost, CNN) to score dyslexia risk across Low, Medium, and High tiers.',
+        'Built a FastAPI screening service (/save-data, /list-results, /my-result/{id}) converting live MediaPipe gaze streams into 15 ocular-motor metrics (regressions, fixation duration, scanpath entropy, saccade amplitude, WPM) using serialized scikit-learn Gradient Boosting pipelines with a rule-based fallback; tested across 15 student assessments.',
+        'Validated on the real ETDD70 clinical eye-tracking dataset (70 subjects: 35 dyslexic / 35 typical, 126 features), achieving 85.7% accuracy, 0.853 F1-score, and 0.894 ROC AUC.',
       ],
     },
   ],
