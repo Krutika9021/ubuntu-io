@@ -188,8 +188,8 @@ export function TerminalApp({
             text: [
               'Flagship repositories:',
               '  - taskflow-microservices  (Java 21, Spring Boot, Kafka, Redis, Docker)',
-              '  - rag-docs-assistant      (Python, FastAPI, sentence-transformers, NumPy)',
-              '  - Dyslexia                (Python, FastAPI, scikit-learn, XGBoost, CNN, MediaPipe)',
+              '  - rag-docs-assistant      (Python, FastAPI, TF-IDF, NumPy, offline fallback)',
+              '  - Dyslexia                (Python, FastAPI, scikit-learn, Gradient Boosting, WebGazer)',
               '  - cpp-tcp-server          (C++, TCP Networking)',
               '',
               'Earlier builds:',

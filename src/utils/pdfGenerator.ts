@@ -14,7 +14,8 @@ function pdfSafe(input: string): string {
     .replace(/[\u201C\u201D]/g, '"')
     .replace(/\u2026/g, '...')
     .replace(/\u00A0/g, ' ')
-    .replace(/\u00B2/g, '2');
+    .replace(/\u00B2/g, '2')
+    .replace(/\u2192/g, '->');
 }
 
 function layoutResume(doc: jsPDF, data: ResumeData, scale: number, draw: boolean): number {

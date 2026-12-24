@@ -264,19 +264,19 @@ export const PROJECT_EXPLORER_REPOS: ProjectExplorerRepo[] = [
     category: 'Flagship',
     repoUrl: 'https://github.com/Krutika9021/taskflow-microservices',
     techStack:
-      'Java 21 · Spring Boot · Spring Security · Spring Cloud Gateway · PostgreSQL · Flyway · Apache Kafka · Redis · Docker · React',
+      'Java 21 · Spring Boot · Spring Security · Spring Cloud Gateway · PostgreSQL · Flyway · Apache Kafka · Redis · Prometheus · Grafana · Docker · React 18',
     overview:
-      'An event-driven platform composed of four Spring Boot services (auth, task, notification, and API gateway). JWT authentication and RBAC execute at the gateway, while tenant isolation is enforced directly at the repository layer so cross-tenant resource lookups return 404.',
+      'An event-driven platform composed of four Spring Boot services (auth, task, notification, and API gateway). JWT auth, RBAC, and fixed-window rate limiting (429 + Retry-After) execute at the gateway; repository-layer tenant isolation returns 404 on cross-tenant lookups; Prometheus and Grafana monitor live metrics via Actuator/Micrometer.',
     highlights: [
-      '4 Spring Boot microservices with Spring Cloud Gateway routing and JWT + RBAC enforcement',
+      '4 Spring Boot microservices with Spring Cloud Gateway routing, JWT/RBAC enforcement, OPTIONS preflight handling, and fixed-window rate limiting (429 + Retry-After)',
       'Repository-layer multi-tenant isolation returning HTTP 404 on cross-tenant access attempts',
-      'Flyway-managed PostgreSQL schema migrations, post-commit Kafka events, and tenant-scoped Redis caching',
-      '25+ JUnit/Mockito/MockMvc unit tests plus Testcontainers integration tests validating JWT, RBAC, and cache scoping',
+      'Flyway-managed PostgreSQL migrations, post-commit Kafka events, tenant-scoped Redis caching with DB failover, and Prometheus/Grafana observability',
+      '42 automated Java tests (JUnit 5, Mockito, MockMvc, Testcontainers across 13 classes) plus 5 React/Vitest tests validating JWT, rate limiting, Kafka, RBAC, and Redis failover',
       'Automated GitHub Actions CI running tests and a Docker Compose smoke test on every push',
     ],
     metrics: [
       { label: 'Services', value: '4' },
-      { label: 'Automated Tests', value: '25+' },
+      { label: 'Automated Tests', value: '47' },
       { label: 'Isolation Rule', value: '404' },
     ],
     files: [
@@ -299,10 +299,10 @@ export const PROJECT_EXPLORER_REPOS: ProjectExplorerRepo[] = [
 - notification-service Consumes post-commit Kafka task events
 
 ## Reliability & Testing
-- Flyway versioned PostgreSQL migrations
-- Tenant-scoped Redis caching
-- 25+ JUnit / Mockito / MockMvc unit tests
-- Testcontainers integration suite (JWT, cross-tenant 404, RBAC, cache)
+- Fixed-window gateway rate limiting (429 + Retry-After, taskflow_ratelimit_rejected_total)
+- Flyway versioned PostgreSQL migrations + Prometheus/Grafana dashboards
+- Tenant-scoped Redis caching with DB failover
+- 42 JUnit 5 / Mockito / MockMvc / Testcontainers tests (13 Java test classes) + 5 React/Vitest tests
 - GitHub Actions CI + Docker Compose smoke test`,
       },
       {
@@ -338,7 +338,7 @@ on: [push, pull_request]
 jobs:
   verify:
     steps:
-      - name: Unit & MockMvc tests (25+ cases)
+      - name: Java JUnit / MockMvc / Testcontainers tests (42 cases)
         run: ./mvnw test
       - name: Testcontainers integration tests
         run: ./mvnw verify
@@ -355,15 +355,15 @@ jobs:
     category: 'Flagship',
     repoUrl: 'https://github.com/Krutika9021/rag-docs-assistant',
     techStack:
-      'Python · FastAPI · sentence-transformers · NumPy · LLM (with offline fallback) · pytest · Docker · GitHub Actions',
+      'Python · FastAPI · scikit-learn (TF-IDF) · optional sentence-transformers · NumPy · pytest · Docker · GitHub Actions',
     overview:
-      'A Retrieval-Augmented Generation REST API that ingests and chunks documents, creates dense vector embeddings using sentence-transformers, ranks top-k relevant chunks with NumPy cosine similarity search, and returns cited answers with an offline fallback mode when no external LLM key is active.',
+      'A Retrieval-Augmented Generation REST API that chunks and indexes documents using scikit-learn TF-IDF by default (with optional sentence-transformers semantic embeddings via EMBEDDER=st), ranks top-k chunks with L2-normalized NumPy cosine similarity, and returns cited answers via LLM or a zero-key offline extractive fallback.',
     highlights: [
-      'Chunks uploaded documents and embeds them with sentence-transformers',
-      'Fast top-k retrieval using NumPy-based cosine similarity search',
-      'Generates grounded, cited answers with an LLM and includes a graceful offline fallback mode',
-      '13 automated pytest tests covering chunking, similarity retrieval, and FastAPI endpoints',
-      'Containerized with Dockerfile and verified continuously via GitHub Actions CI',
+      'Default TF-IDF retrieval (ngram_range=(1,2), sublinear_tf) with optional sentence-transformers (all-MiniLM-L6-v2) via EMBEDDER=st',
+      'L2-normalized NumPy cosine similarity store (vectors.npy + metadata.json) returning top-k cited chunks',
+      'Offline extractive fallback (ExtractiveLLM, min_score=0.05) when ANTHROPIC_API_KEY is unset; Anthropic Claude SDK supported when configured',
+      '13 automated pytest tests (tests/test_rag.py) covering chunking, retrieval ranking, and FastAPI endpoints',
+      'Non-root Python 3.12-slim Dockerfile with /health HEALTHCHECK and GitHub Actions CI (pytest + docker build on main/PRs)',
     ],
     metrics: [
       { label: 'pytest Tests', value: '13' },
@@ -375,37 +375,38 @@ jobs:
         id: 'readme',
         name: 'README.md',
         language: 'Markdown',
-        summary: 'Pipeline flow from ingestion to cited answers',
+        summary: 'Pipeline flow, retrieval modes, offline fallback, and CI verification',
         highlights: [
-          'Document chunking -> sentence-transformers embeddings -> NumPy cosine top-k -> cited answer',
-          'Works completely offline via fallback summarization mode',
+          'TF-IDF default (optional sentence-transformers) -> NumPy cosine top-k -> cited answer',
+          'Runs fully offline via ExtractiveLLM fallback when no API key is set',
         ],
         snippet: `# RAG Docs Assistant
 
 ## Pipeline
 1. Ingest & split source documents into overlapping text chunks.
-2. Compute embeddings locally via sentence-transformers.
-3. Score query vector against chunk vectors using NumPy cosine similarity.
-4. Select top-k chunks and return cited answers via LLM (or offline fallback mode).
+2. Vectorize with scikit-learn TF-IDF by default (optional sentence-transformers via EMBEDDER=st).
+3. Score query against L2-normalized NumPy vectors (vectors.npy + metadata.json).
+4. Return cited answers via Anthropic Claude SDK or offline ExtractiveLLM fallback (min_score=0.05).
 
 ## Verification
-- 13 pytest tests (chunking, retrieval ranking, REST endpoints)
-- Dockerfile for reproducible deployment
-- GitHub Actions CI pipeline`,
+- 13 pytest tests passed (tests/test_rag.py)
+- Non-root python:3.12-slim Dockerfile with /health HEALTHCHECK
+- GitHub Actions CI (pytest -q -> docker build) on push to main and PRs`,
       },
       {
         id: 'endpoints',
         name: 'api-contract.md',
         language: 'API',
-        summary: 'FastAPI routes exposed by the service',
+        summary: 'Verified FastAPI routes exposed by app/main.py',
         highlights: [
-          'Clean separation between ingestion, retrieval, and answer synthesis',
+          'Clean separation between ingestion, reindexing, retrieval, and health checks',
         ],
         snippet: `## REST Endpoints (FastAPI)
 
-POST /ingest   -> Chunk documents & compute embeddings
-POST /query    -> Retrieve top-k chunks and return answer with citations
-GET  /health   -> Service readiness & fallback mode status`,
+POST /ask          -> Question (min 3 chars), k (1–10), cited answer
+POST /ingest/text  -> Ingest raw text into the document index
+POST /reindex      -> Rebuild TF-IDF / embedding vector index
+GET  /health       -> Service readiness & healthcheck`,
       },
     ],
   },
@@ -416,56 +417,56 @@ GET  /health   -> Service readiness & fallback mode status`,
     date: 'Jan 2026',
     category: 'Flagship',
     repoUrl: 'https://github.com/Krutika9021/Dyslexia',
-    techStack: 'Python · FastAPI · scikit-learn · XGBoost · CNN · MediaPipe',
+    techStack: 'Python · FastAPI · scikit-learn · Gradient Boosting · React · Express · PostgreSQL · WebGazer',
     overview:
-      'A screening backend built with Python & FastAPI that converts live MediaPipe eye-tracking gaze streams into ocular-motor metrics during timed reading assessments, running serialized scikit-learn Gradient Boosting pipelines (with rule-based fallback for zero-accuracy edge cases). Validated on the peer-reviewed ETDD70 clinical dataset (70 subjects, 126 features) at 85.7% accuracy, 0.853 F1-score, and 0.894 ROC AUC.',
+      'A multi-service screening platform combining browser-based WebGazer gaze tracking (React + TypeScript) with an Express API, PostgreSQL persistence, and a FastAPI ML service. Extracts ocular-motor features (fixations, saccades, regressions, scanpath entropy, reading speed) into a leak-free 13-feature scikit-learn Gradient Boosting Classifier (120 trees) with transparent rule-based fallbacks, X-Admin-Token auth, CORS allowlists, and async DB writes.',
     highlights: [
-      'Validated on real ETDD70 clinical data (70 subjects: 35 dyslexic / 35 typical, 126 features): 85.7% accuracy, 0.853 F1-score, 0.894 ROC AUC',
-      'Live FastAPI pipeline (POST /save-data, GET /list-results, GET /my-result/{id}) with real-time gaze processing (src/process_gaze.py) and serialized scikit-learn models',
-      'Top diagnostic features: regression count, mean fixation duration (~450–600ms high risk vs ~200–300ms typical), scanpath entropy, saccade amplitude, and reading speed (WPM)',
-      'Tested on 15 student assessments (12 High Risk, 3 Low Risk) using Gradient Boosting with rule-based fallback; synthetic 1,500-session screening model also benchmarked separately',
+      'End-to-end architecture: React (WebGazer) → Express (/api/dyslexia/analyze, /sessions) → FastAPI (/save-data, /list-results, /result/{file}, /my-result/{session_id}) → PostgreSQL',
+      'Leak-free 13-feature Gradient Boosting pipeline (n_estimators=120, lr=0.08): accuracy and errors_count excluded from model inputs and used only in transparent hard rules',
+      'Chose Gradient Boosting over deeper neural models to avoid overfitting on small tabular eye-tracking datasets; evaluation harness included in src/evaluate.py (grouped CV)',
+      'Production-minded hardening: X-Admin-Token auth, env-based CORS allowlist, fail-closed DB config, and run_in_executor offloading for sync psycopg2 writes',
     ],
     metrics: [
-      { label: 'ETDD70 AUC', value: '0.894' },
-      { label: 'ETDD70 Acc.', value: '85.7%' },
-      { label: 'Features', value: '126' },
+      { label: 'Model Trees', value: '120' },
+      { label: 'ML Features', value: '13' },
+      { label: 'Tracking', value: 'WebGazer' },
     ],
     files: [
       {
         id: 'readme',
         name: 'README.md',
         language: 'Markdown',
-        summary: 'ETDD70 clinical evaluation, diagnostic features, and FastAPI endpoints',
+        summary: 'Verified architecture, API endpoints, ML methodology, and security hardening',
         highlights: [
-          'ETDD70 clinical validation: 85.7% acc, 0.853 F1, 0.894 ROC AUC (70 subjects, 126 features)',
-          'API: POST /save-data, GET /list-results, GET /my-result/{id}',
+          'React (WebGazer) → Express API → FastAPI ML service → PostgreSQL',
+          '13 leak-free features feeding scikit-learn GradientBoostingClassifier (120 trees)',
+          'ETDD70 clinical dataset flagged honestly as pending upload (no fabricated metrics)',
         ],
-        snippet: `# Dyslexia Detection System
+        snippet: `# AI-Powered Dyslexia Screening System
 
-## Overview
-Screening API built with Python & FastAPI that processes live gaze streams
-during timed reading assessments using MediaPipe and serialized scikit-learn
-Gradient Boosting pipelines (with hard-rule fallback for zero-accuracy cases).
+## Architecture
+React + Vite (WebGazer gaze capture in CameraTracker.tsx)
+  → Express API (:5000) /api/dyslexia/analyze, /api/dyslexia/sessions
+  → FastAPI ML Service (:8000) /save-data, /list-results, /result/{file}, /my-result/{session_id}
+  → process_gaze.py (13 leak-free ocular-motor features)
+  → GradientBoostingClassifier (120 trees, lr=0.08) + transparent hard rules
+  → PostgreSQL + local session/result storage
 
-## Model Performance
-- **ETDD70 Clinical Dataset** (70 subjects: 35 dyslexic / 35 typical, 126 features):
-  - Accuracy: 85.7% | F1-Score: 0.853 | ROC AUC: 0.894
-- **Live Screening Model** (1,500 simulated sessions, 15 key metrics — synthetic):
-  - Accuracy: 99.1% | F1-Score: 0.979 | ROC AUC: 0.995
+## Model Choice & Integrity
+- Chose Gradient Boosting over deeper models (e.g., CNNs) to avoid overfitting
+  on small tabular eye-tracking datasets.
+- accuracy and errors_count excluded from ML inputs to prevent label leakage;
+  applied only via transparent safety-net hard rules.
+- Evaluation harness committed in src/evaluate.py (hold-out + grouped CV).
+- Trained on synthetic 1,500-row dataset; clinical ETDD70 dataset not yet
+  present in this repo (no clinical metrics reported until added).
 
-## Top Diagnostic Features
-1. Regressions Count (8–15/paragraph in high-risk assessments)
-2. Fixation Mean Duration (~450–600ms high risk vs ~200–300ms typical)
-3. Scanpath Entropy
-4. Saccade Amplitude
-5. Reading Speed (WPM: 40–70 WPM in assessment tasks)
+## Security & Reliability
+- X-Admin-Token header auth + ADMIN_TOKEN env var (fail-closed)
+- Env-based CORS_ORIGINS allowlist across Express and FastAPI
+- Fail-closed PostgreSQL config (no hardcoded credentials)
+- Async event loop protected via run_in_executor for DB writes
 
-## API Endpoints
-- POST /save-data        — extracts features, runs ML, saves result
-- GET  /list-results     — admin view of student records (15 tested)
-- GET  /my-result/{id}   — student-facing diagnostic report
-
-Reference: Dostalova et al. (2024), ETDD70 dataset
 Repository: https://github.com/Krutika9021/Dyslexia`,
       },
     ],

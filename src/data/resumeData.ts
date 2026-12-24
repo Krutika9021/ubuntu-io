@@ -325,11 +325,11 @@ export const ATS_EDITED_RESUME: ResumeData = {
       name: 'TaskFlow - Multi-Tenant Microservices Platform',
       linkLabel: 'github.com/Krutika9021/taskflow-microservices',
       linkUrl: 'https://github.com/Krutika9021/taskflow-microservices',
-      tech: 'Java 21, Spring Boot, Spring Security, Spring Cloud Gateway, PostgreSQL, Kafka, Redis, Docker, React',
+      tech: 'Java 21, Spring Boot, Spring Security, Spring Cloud Gateway, PostgreSQL, Kafka, Redis, Prometheus, Grafana, Docker, React',
       date: 'Oct 2026',
       bullets: [
-        'Built an event-driven architecture of 4 Spring Boot microservices (auth, task, notification, API gateway) with JWT authentication and RBAC enforced at the gateway, repository-layer tenant isolation (cross-tenant access returns 404), Flyway database migrations on PostgreSQL, post-commit Kafka events, and tenant-scoped Redis caching.',
-        'Wrote 25+ JUnit/Mockito/MockMvc unit tests and Testcontainers integration tests validating JWT security, cross-tenant isolation, RBAC role checks, and cache scoping; automated execution and a Docker Compose smoke test in GitHub Actions on every push.',
+        'Built an event-driven architecture of 4 Spring Boot microservices (auth, task, notification, API gateway) with JWT + RBAC, fixed-window rate limiting (429 + Retry-After), repository-layer tenant isolation (cross-tenant access returns 404), Flyway PostgreSQL migrations, post-commit Kafka events, tenant-scoped Redis caching, and Prometheus/Grafana monitoring.',
+        'Wrote 42 automated Java tests (JUnit 5, Mockito, MockMvc, Testcontainers across 13 test classes) plus 5 React/Vitest tests covering JWT/OPTIONS preflight, rate limiting, Kafka events, cross-tenant isolation, RBAC, and Redis failover; automated CI + Docker Compose smoke test in GitHub Actions.',
       ],
     },
     {
@@ -337,11 +337,11 @@ export const ATS_EDITED_RESUME: ResumeData = {
       name: 'RAG Docs Assistant',
       linkLabel: 'github.com/Krutika9021/rag-docs-assistant',
       linkUrl: 'https://github.com/Krutika9021/rag-docs-assistant',
-      tech: 'Python, FastAPI, sentence-transformers, NumPy, Docker, GitHub Actions, pytest',
+      tech: 'Python, FastAPI, scikit-learn (TF-IDF), NumPy, Docker, GitHub Actions, pytest',
       date: 'Sep 2026',
       bullets: [
-        'Built a Retrieval-Augmented Generation (RAG) REST API that chunks documents, generates embeddings via sentence-transformers, retrieves top-k chunks through NumPy-based cosine similarity search, and returns cited answers using an LLM with an offline fallback mode.',
-        'Added 13 automated pytest tests covering chunking, retrieval, and API endpoints; containerized the service with Docker and configured GitHub Actions CI.',
+        'Built a Retrieval-Augmented Generation (RAG) REST API (/ask, /ingest/text, /reindex, /health) with TF-IDF retrieval (optional sentence-transformers embeddings), L2-normalized NumPy cosine similarity search, and cited answers via LLM or an offline extractive fallback.',
+        'Added 13 automated pytest tests (chunking, retrieval, API routes); containerized with non-root Python 3.12 Docker image and healthcheck, verified via GitHub Actions CI (pytest + Docker build on main/PRs).',
       ],
     },
     {
@@ -349,11 +349,11 @@ export const ATS_EDITED_RESUME: ResumeData = {
       name: 'Dyslexia Detection System',
       linkLabel: 'github.com/Krutika9021/Dyslexia',
       linkUrl: 'https://github.com/Krutika9021/Dyslexia',
-      tech: 'Python, FastAPI, scikit-learn, XGBoost, CNN, MediaPipe',
+      tech: 'Python, FastAPI, scikit-learn, Gradient Boosting, React, Express, PostgreSQL, WebGazer',
       date: 'Jan 2026',
       bullets: [
-        'Built a FastAPI screening service (/save-data, /list-results, /my-result/{id}) converting live MediaPipe gaze streams into 15 ocular-motor metrics (regressions, fixation duration, scanpath entropy, saccade amplitude, WPM) using serialized scikit-learn Gradient Boosting pipelines with a rule-based fallback; tested across 15 student assessments.',
-        'Validated on the real ETDD70 clinical eye-tracking dataset (70 subjects: 35 dyslexic / 35 typical, 126 features), achieving 85.7% accuracy, 0.853 F1-score, and 0.894 ROC AUC.',
+        'Built a multi-service screening platform (React + WebGazer gaze capture -> Express API -> FastAPI ML service -> PostgreSQL) with async DB offloading (run_in_executor), X-Admin-Token authentication, and env-based CORS allowlists.',
+        'Engineered an ocular-motor feature pipeline (13 leak-free features: fixations, saccades, regressions, scanpath entropy, reading speed) feeding a scikit-learn Gradient Boosting Classifier (120 trees) with transparent rule-based fallbacks and grouped-CV evaluation (src/evaluate.py).',
       ],
     },
   ],
@@ -385,11 +385,11 @@ export const ATS_EDITED_RESUME: ResumeData = {
     },
     {
       name: 'Cybersecurity Virtual Internship - Palo Alto Networks / AICTE-EduSkills (Jan-Mar 2025)',
-      url: '',
+      url: 'https://drive.google.com/file/d/1eKaL3Rlk3Bg8cz1TrmhudEDBqYaeTo37/view?usp=sharing',
     },
     {
       name: 'AI-ML Virtual Internship - Google for Developers / AICTE-EduSkills (Oct-Dec 2024)',
-      url: '',
+      url: 'https://drive.google.com/file/d/1uV1RoKr1nAVGCwcTDNv7B3OmeH4y-DpY/view?usp=sharing',
     },
   ],
   showStandaloneAchievements: false,
