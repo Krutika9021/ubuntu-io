@@ -268,8 +268,8 @@ export const ATS_EDITED_RESUME: ResumeData = {
     },
     {
       id: 'familiar',
-      label: 'Also Familiar With',
-      items: 'React (basics), AWS (basics)',
+      label: 'Web & Cloud',
+      items: 'React, AWS (basics)',
     },
   ],
   experience: [
@@ -328,8 +328,9 @@ export const ATS_EDITED_RESUME: ResumeData = {
       tech: 'Java 21, Spring Boot, Spring Security, Spring Cloud Gateway, PostgreSQL, Kafka, Redis, Prometheus, Grafana, Docker, React',
       date: 'Oct 2026',
       bullets: [
-        'Built an event-driven architecture of 4 Spring Boot microservices (auth, task, notification, API gateway) with JWT + RBAC, fixed-window rate limiting (429 + Retry-After), repository-layer tenant isolation (cross-tenant access returns 404), Flyway PostgreSQL migrations, post-commit Kafka events, tenant-scoped Redis caching, and Prometheus/Grafana monitoring.',
-        'Wrote 42 automated Java tests (JUnit 5, Mockito, MockMvc, Testcontainers across 13 test classes) plus 5 React/Vitest tests covering JWT/OPTIONS preflight, rate limiting, Kafka events, cross-tenant isolation, RBAC, and Redis failover; automated CI + Docker Compose smoke test in GitHub Actions.',
+        'Architected 4 Spring Boot microservices (auth, task, notification, API gateway) with JWT/RBAC, OPTIONS preflight handling, fixed-window rate limiting (429 + Retry-After), and repository-layer tenant isolation (cross-tenant access returns 404).',
+        'Implemented Flyway PostgreSQL migrations, post-commit Kafka events, tenant-scoped Redis caching with DB failover, and Prometheus/Grafana observability via Spring Boot Actuator and Micrometer.',
+        'Wrote 42 automated Java tests (JUnit 5, Mockito, MockMvc, Testcontainers across 13 classes) plus 5 React/Vitest tests; automated CI and a Docker Compose smoke test in GitHub Actions.',
       ],
     },
     {
