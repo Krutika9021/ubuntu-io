@@ -125,7 +125,7 @@ export const ORIGINAL_RESUME: ResumeData = {
       role: 'Software Engineering Trainee',
       company: 'Intellias Global',
       location: 'Hybrid, Pune',
-      dates: 'Dec 2025 – May 2026',
+      dates: 'Dec 2025 – Apr 2026',
       bullets: [
         'Extended the open-source GraphHopper routing engine (Java) to run on Overture Maps data (Parquet/GeoJSON, DuckDB) without modifying its core: refactored the OSM reader behind a DataReader interface, built the road-segment and access-restriction model, and wrote car, bus, bike, foot and maxdimension parsers.',
         'Authored 30 pull requests, including GeoParquet parsing, graph-construction integration tests and refactors that replaced duplicated logic with shared code; validated zero regression on OSM routing (identical routes and graph).',
@@ -159,7 +159,7 @@ export const ORIGINAL_RESUME: ResumeData = {
       role: 'Software Engineer Intern',
       company: 'Mindlabz Software Solutions',
       location: 'Pune',
-      dates: 'Jul 2022 – Sep 2022',
+      dates: 'Jul 2022 – Aug 2022',
       bullets: [
         'Developed a Hotel Management System in Advanced Java with JDBC and MySQL; optimized SQL queries and indexing to improve response time by ~20%.',
         'Resolved customer-reported defects via root-cause analysis; set up a GitHub Actions CI/CD pipeline.',
@@ -278,7 +278,7 @@ export const ATS_EDITED_RESUME: ResumeData = {
       role: 'Software Engineering Trainee',
       company: 'Intellias Global',
       location: 'Hybrid, Pune · Full-time',
-      dates: 'Dec 2025 - May 2026',
+      dates: 'Dec 2025 - Apr 2026',
       bullets: [
         'Extended the open-source GraphHopper routing engine (Java) to ingest Overture Maps data (Parquet/GeoJSON, DuckDB) without modifying core code: refactored the OSM reader behind a DataReader interface using OOP abstraction, built road-segment and access-restriction models, and wrote car, bus, bike, foot, and max-dimension parsers.',
         'Authored 30 pull requests covering GeoParquet parsing, graph-construction integration tests, and shared refactors; validated zero regression on OSM routing (Berlin graph: 364,972 nodes, 390,915 edges, ~6-7s build time; 9.2 km and 31.1 km routes identical).',
@@ -312,7 +312,7 @@ export const ATS_EDITED_RESUME: ResumeData = {
       role: 'Software Engineer Intern',
       company: 'Mindlabz Software Solutions',
       location: 'Pune · Diploma Internship',
-      dates: 'Jul 2022 - Sep 2022',
+      dates: 'Jul 2022 - Aug 2022',
       bullets: [
         'Developed a Hotel Management System in Java with JDBC and MySQL; performed SQL query optimization and indexing to improve response time by ~20%.',
         'Resolved customer-reported defects through root-cause analysis and configured a GitHub Actions CI/CD pipeline.',
